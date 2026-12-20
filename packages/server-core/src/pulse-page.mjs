@@ -270,8 +270,8 @@ const content = `<header>
       <ol>
         <li>组长先在完整看板里添加成员，每人一个席位，建议绑定本人家庭账号。</li>
         <li>经成员同意，在每台使用 Antigravity 的电脑上用对应邀请加入。不要把邀请或登录链接发到公开仓库。</li>
-        <li>成员可运行 <code>agy-family sync --refresh-quota</code>，核对当前 Google 账号和最近同步时间。看板刷新只拉取已上报的数据。</li>
-        <li>手机使用 Safari 菜单中的“共享” → “添加到主屏幕”。若主屏幕应用需要重新登录，请在已加入的电脑上运行 <code>agy-family open --link</code> 并粘贴新链接。</li>
+        <li>Windows 双击 <code>Member-Windows.cmd</code>，其他系统运行 <code>node member.mjs</code>。选 1 自动同步或选 5 手动加入，选 2 立即同步。页面刷新只拉取已上报的数据。</li>
+        <li>成员助手选 3，用手机扫码查看。iPhone 可在 Safari 选“共享” → “添加到主屏幕”。若主屏幕应用需要重新登录，选 3 生成新链接并粘贴到自己的看板。</li>
       </ol>
     </details>
   </section>
