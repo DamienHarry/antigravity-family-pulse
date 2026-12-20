@@ -325,7 +325,7 @@ function gate(mode, err = '') {
   accessMode = mode;
   const password = mode === 'view-key';
   $('intro').textContent = password ? '向组长索取看板的查看密码。密码只保留在当前页面内存中。' :
-    '在已接入的电脑上运行 agy-family open --link。把刚生成的本看板一次性链接粘贴到这里，使用后即失效。';
+    '在已接入的电脑上打开成员助手（Member-Windows.cmd 或 node member.mjs），选 3。用手机相机扫码，或把本人一次性链接粘贴到这里。';
   $('keyLabel').textContent = password ? '看板查看密码' : '一次性登录链接';
   $('gate').hidden = false;
   $('refresh').hidden = false;
