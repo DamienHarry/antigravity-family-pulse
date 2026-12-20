@@ -10,6 +10,7 @@
   "files": [
     "start.mjs",
     "member.mjs",
+    "qr.mjs",
     "Start-Windows.cmd",
     "Member-Windows.cmd",
     "packages/core/src/",
@@ -53,7 +54,7 @@
     "demo": "node start.mjs --demo",
     "member": "node member.mjs",
     "test:pulse": "node --test test/pulse*.test.mjs",
-    "deploy:guided": "node packages/cli/bin/agy-family.mjs deploy",
+    "deploy:guided": "node packages/cli/bin/agy-family.mjs deploy --name antigravity-family-pulse --wizard",
     "test": "node --test test/*.test.mjs",
     "serve": "node packages/server-node/src/server.mjs",
     "cli": "node packages/cli/bin/agy-family.mjs",
