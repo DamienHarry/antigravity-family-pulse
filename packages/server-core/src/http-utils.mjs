@@ -204,6 +204,7 @@ export function isSameOriginOnlyPath(path) {
     p.startsWith('/api/admin/') ||
     p === '/api/auth' ||
     p.startsWith('/api/auth/') ||
+    p === '/api/pulse' ||
     p === '/api/member/status'
   );
 }
