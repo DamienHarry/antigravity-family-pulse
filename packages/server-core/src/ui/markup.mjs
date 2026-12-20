@@ -79,6 +79,7 @@ export function renderBodyMarkup({ safeTitle, faviconSvg, serverVersion = SERVER
   </div>
 
   <div class="header-actions">
+    <a class="btn" href="/pulse" title="星衡 · 移动看板">Pulse</a>
     <button class="btn" id="guideBtn" data-i18n="guideBtn">加入指南</button>
     <button class="btn" id="exportCsvBtn">
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
