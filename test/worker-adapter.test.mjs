@@ -169,13 +169,23 @@ test('Cloudflare Worker D1 adapter runs schema once per isolate, batches sync wr
     assert.equal(synced.member.dailyUsedUsd, 2.25);
     assert.ok(mockD1.stats.batchCalls >= 1, 'Expected Worker sync to use native D1 batch()');
 
-    const boardRes = await workerEntry.fetch(new Request('https://demo.workers.dev/api/board?period=today'), env);
+    // Anonymous access is off by default. Exercise the same member credentials on both views.
+    const headers = { Authorization: 'Bearer ' + created.token };
+    const guest = await workerEntry.fetch(new Request('https://demo.workers.dev/api/pulse'), env);
+    assert.equal(guest.status, 401);
+    const mobile = await workerEntry.fetch(new Request('https://demo.workers.dev/api/pulse', { headers }), env);
+    assert.equal(mobile.status, 200);
+    const payload = await mobile.json();
+    assert.equal(payload.members[0].tokens, 550000);
+    assert.equal(payload.members[0].me, true);
+    assert.equal(Object.hasOwn(payload.members[0], 'lastIp'), false);
+    const boardRes = await workerEntry.fetch(new Request('https://demo.workers.dev/api/board?period=today', { headers }), env);
     const board = await boardRes.json();
     assert.equal(board.boardTitle, 'Worker Test Family');
     assert.equal(board.summary.totalUsd, 2.25);
     assert.equal(board.members.length, 1);
 
-    // Schema migration MUST have been cached per isolate across all 4 requests!
+    // Schema migration MUST have been cached per isolate across all requests!
     assert.equal(mockD1.stats.ddlCount, ddlAfterFirstReq);
 
     // Scheduled Cron handler runs cleanly without throwing
@@ -511,7 +521,7 @@ test('device slot recovery on invite rotation & single-device removal, no-op quo
   assert.equal(tenthBody.masterQuotaUpdated, true);
 
   // Historical usage from retired device_slot_0001 is preserved AND weekly pool coverage reaches 'ready' (not stuck in pending!)
-  const boardRes = await workerEntry.fetch(new Request('https://board.example/api/board?period=today'), env);
+  const boardRes = await workerEntry.fetch(new Request('https://board.example/api/board?period=today', { headers: adminHeaders }), env);
   const boardJson = await boardRes.json();
   assert.equal(boardJson.members[0].steps, 11);
   const gemWin = (boardJson.summary.quotaWindows || []).find((w) => w.pool === 'gemini-weekly');
