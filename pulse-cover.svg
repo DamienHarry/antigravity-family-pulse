@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344" role="img" aria-labelledby="title desc">
+<title id="title">星衡 · Antigravity Family Pulse</title>
+<desc id="desc">模拟读数。Gemini 本周剩余 59%，五小时剩余 74%。第三方本周剩余 18%，五小时剩余 46%。右侧为演示页二维码。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.7"><stop stop-color="#0a202a"/><stop offset="1" stop-color="#103638"/></linearGradient>
+ <pattern id="holes" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#407773"/></pattern>
+</defs>
+<rect width="1200" height="344" rx="26" fill="url(#bg)"/>
+<path d="M876 0H1175Q1200 0 1200 25V320Q1200 344 1175 344H876Z" fill="url(#holes)" opacity=".45"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, Arial, sans-serif" fill="#f4fbfa">
+ <g transform="translate(32 37) scale(.49)">
+  <g fill="none" stroke-width="10" transform="rotate(-32 96 96)"><ellipse cx="96" cy="96" rx="72" ry="33" stroke="#70e4c5"/><path d="M64 87a33 70 0 1 1 63 25M119 143a33 70 0 0 1-51-9" stroke="#fffdf3" stroke-linecap="round"/></g>
+  <circle cx="96" cy="96" r="12" fill="#f7ba6c"/>
+ </g>
+ <text x="139" y="92" font-size="26" font-weight="700" letter-spacing="3" fill="#a7ebda">ANTIGRAVITY</text>
+ <text x="49" y="191" font-size="56" font-weight="750" letter-spacing="-1">Family Pulse</text>
+ <text x="52" y="243" font-size="30" font-weight="700">星衡 · 家庭额度看板</text>
+ <text x="54" y="292" font-size="19" fill="#a8c9ca">按成员查看用量与同步时间</text>
+ <rect x="467" y="42" width="427" height="260" rx="22" fill="#091e28" stroke="#285156" stroke-width="2"/>
+ <text x="497" y="86" font-size="18" font-weight="600" fill="#a2c6c7">模拟读数</text>
+ <g text-anchor="middle" font-size="18" fill="#c4dbdc">
+ <text x="686" y="86">周池剩余</text><text x="816" y="86">5 小时剩余</text>
+ </g>
+ <path d="M495 106H866 M495 198H866" stroke="#2c464e" stroke-width="1.5"/>
+ <g font-size="23" font-weight="600">
+ <text x="496" y="159" fill="#70e4c5">Gemini</text>
+ <text x="496" y="251" fill="#c7b5ff">Claude</text>
+ <text x="496" y="275" fill="#abbdcc" font-size="16" font-weight="400">/ GPT</text>
+ </g>
+ <g transform="translate(686 155)">
+ <text font-size="32" font-weight="700" text-anchor="middle">59%</text>
+ <rect x="-50" y="15" width="100" height="7" rx="3.5" fill="#304b53"/>
+ <rect x="-50" y="15" width="59" height="7" rx="3.5" fill="#70e4c5"/>
+ </g>
+<g transform="translate(816 155)">
+ <text font-size="32" font-weight="700" text-anchor="middle">74%</text>
+ <rect x="-50" y="15" width="100" height="7" rx="3.5" fill="#304b53"/>
+ <rect x="-50" y="15" width="74" height="7" rx="3.5" fill="#70e4c5"/>
+ </g>
+<g transform="translate(686 247)">
+ <text font-size="32" font-weight="700" text-anchor="middle">18%</text>
+ <rect x="-50" y="15" width="100" height="7" rx="3.5" fill="#304b53"/>
+ <rect x="-50" y="15" width="18" height="7" rx="3.5" fill="#fba78c"/>
+ </g>
+<g transform="translate(816 247)">
+ <text font-size="32" font-weight="700" text-anchor="middle">46%</text>
+ <rect x="-50" y="15" width="100" height="7" rx="3.5" fill="#304b53"/>
+ <rect x="-50" y="15" width="46" height="7" rx="3.5" fill="#c7b5ff"/>
+ </g>
+ <rect x="950" y="52" width="205" height="205" rx="15" fill="#fff"/>
+ <path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h2v1h-2zM18 0h3v1h-3zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h2v1h-2zM14 1h1v1h-1zM16 1h1v1h-1zM22 1h3v1h-3zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h2v1h-2zM14 5h3v1h-3zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM12 7h1v1h-1zM15 7h4v1h-4zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM14 8h5v1h-5zM21 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h2v1h-2zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h1v1h-1zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h1v1h-1zM13 10h1v1h-1zM16 10h3v1h-3zM20 10h1v1h-1zM23 10h2v1h-2zM27 10h3v1h-3zM31 10h2v1h-2zM1 11h3v1h-3zM7 11h1v1h-1zM9 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h4v1h-4zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h4v1h-4zM22 12h4v1h-4zM27 12h3v1h-3zM31 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM17 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM24 13h2v1h-2zM27 13h1v1h-1zM29 13h3v1h-3zM1 14h4v1h-4zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM18 14h3v1h-3zM22 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM8 15h1v1h-1zM13 15h3v1h-3zM18 15h1v1h-1zM20 15h2v1h-2zM23 15h1v1h-1zM25 15h2v1h-2zM29 15h2v1h-2zM0 16h2v1h-2zM5 16h2v1h-2zM9 16h1v1h-1zM11 16h2v1h-2zM18 16h1v1h-1zM20 16h4v1h-4zM25 16h2v1h-2zM28 16h3v1h-3zM2 17h1v1h-1zM4 17h1v1h-1zM9 17h2v1h-2zM12 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM21 17h6v1h-6zM28 17h2v1h-2zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h6v1h-6zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h1v1h-1zM20 18h3v1h-3zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h6v1h-6zM7 19h2v1h-2zM10 19h2v1h-2zM13 19h1v1h-1zM15 19h4v1h-4zM20 19h1v1h-1zM23 19h2v1h-2zM26 19h1v1h-1zM28 19h1v1h-1zM0 20h3v1h-3zM6 20h1v1h-1zM8 20h5v1h-5zM14 20h3v1h-3zM20 20h2v1h-2zM23 20h1v1h-1zM27 20h1v1h-1zM29 20h2v1h-2zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h4v1h-4zM9 21h1v1h-1zM13 21h1v1h-1zM15 21h9v1h-9zM25 21h2v1h-2zM29 21h2v1h-2zM32 21h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM11 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM23 22h5v1h-5zM30 22h3v1h-3zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM14 23h2v1h-2zM19 23h1v1h-1zM24 23h2v1h-2zM28 23h2v1h-2zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h2v1h-2zM10 24h2v1h-2zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h8v1h-8zM31 24h1v1h-1zM8 25h1v1h-1zM11 25h2v1h-2zM14 25h2v1h-2zM18 25h2v1h-2zM21 25h4v1h-4zM28 25h2v1h-2zM0 26h7v1h-7zM8 26h3v1h-3zM13 26h2v1h-2zM16 26h4v1h-4zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM14 27h1v1h-1zM17 27h3v1h-3zM21 27h4v1h-4zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM11 28h1v1h-1zM16 28h3v1h-3zM21 28h1v1h-1zM23 28h6v1h-6zM30 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h3v1h-3zM13 29h2v1h-2zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h2v1h-2zM27 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h1v1h-1zM14 30h3v1h-3zM20 30h1v1h-1zM24 30h1v1h-1zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM17 31h2v1h-2zM23 31h2v1h-2zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h7v1h-7zM8 32h1v1h-1zM11 32h1v1h-1zM14 32h1v1h-1zM16 32h3v1h-3zM20 32h2v1h-2zM28 32h1v1h-1zM30 32h1v1h-1z" transform="translate(970 72) scale(5)" fill="#071d26" shape-rendering="crispEdges"/>
+ <text x="1052" y="294" font-size="21" font-weight="700" text-anchor="middle">扫码体验模拟看板</text>
+</g>
+</svg>
