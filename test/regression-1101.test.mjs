@@ -156,7 +156,7 @@ test('a fresh Worker isolate on a migrated database skips ensureSchema (<= 3 D1 
     );
 
     assert.equal((await workerEntry.fetch(new Request('https://board.test/'), env)).status, 200);
-    assert.equal((await workerEntry.fetch(new Request('https://board.test/api/board'), env)).status, 200);
+    assert.equal((await workerEntry.fetch(new Request('https://board.test/api/board', { headers: { 'X-Admin-Key': env.AGY_FAMILY_ADMIN_KEY } }), env)).status, 200);
   } finally {
     d1.close();
   }
@@ -306,7 +306,7 @@ test('first cold /api/board request on a fresh or pre-sentinel D1 stays well und
 
     // Case 1: brand-new empty D1 receiving /api/board as the very first request.
     d1.stats.roundTrips = 0;
-    const firstBoard = await workerEntry.fetch(new Request('https://board.test/api/board'), env);
+    const firstBoard = await workerEntry.fetch(new Request('https://board.test/api/board', { headers: { 'X-Admin-Key': env.AGY_FAMILY_ADMIN_KEY } }), env);
     assert.equal(firstBoard.status, 200);
     assert.ok(
       d1.stats.roundTrips < 30,
@@ -317,7 +317,7 @@ test('first cold /api/board request on a fresh or pre-sentinel D1 stays well und
     await d1.prepare('DELETE FROM settings WHERE key = ?').bind(SCHEMA_VERSION_SETTING_KEY).run();
     env.DB = { prepare: (sql) => d1.prepare(sql), batch: (stmts) => d1.batch(stmts) };
     d1.stats.roundTrips = 0;
-    const upgradeBoard = await workerEntry.fetch(new Request('https://board.test/api/board'), env);
+    const upgradeBoard = await workerEntry.fetch(new Request('https://board.test/api/board', { headers: { 'X-Admin-Key': env.AGY_FAMILY_ADMIN_KEY } }), env);
     assert.equal(upgradeBoard.status, 200);
     assert.ok(
       d1.stats.roundTrips < 30,
@@ -640,8 +640,9 @@ test('v0.7.11 P0-1 & P2-6: warm Worker POST /api/sync (auto-lock + acute drop re
 
     // 3. Read routes (/api/board, /api/board/member/:id, /api/member/status, /api/admin/overview) stay tiny
     for (const [label, path, headers, maxRt] of [
-      ['GET /api/board', '/api/board?period=today', {}, 8],
-      ['GET /api/board/member/:id', `/api/board/member/${bob.member.id}?period=today`, {}, 8],
+      ['GET /api/pulse', '/api/pulse?period=today', admin, 8],
+      ['GET /api/board', '/api/board?period=today', admin, 8],
+      ['GET /api/board/member/:id', `/api/board/member/${bob.member.id}?period=today`, admin, 8],
       ['GET /api/member/status', '/api/member/status', { Authorization: `Bearer ${bob.token}` }, 8],
       ['GET /api/admin/overview', '/api/admin/overview', admin, 15],
     ]) {
