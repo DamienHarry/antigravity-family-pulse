@@ -1,13 +1,17 @@
 {
-  "name": "agy-family",
+  "name": "antigravity-family-pulse",
   "version": "0.7.22",
-  "description": "Zero-privacy-leak transparent usage dashboard, /family slash command, and fair-use budget guardrail for Google One / Antigravity family groups.",
+  "description": "Self-hosted Antigravity family dashboard. Shared quota readings, per-member estimates and a phone-friendly view.",
   "license": "MIT",
   "type": "module",
   "bin": {
     "agy-family": "packages/cli/bin/agy-family.mjs"
   },
   "files": [
+    "start.mjs",
+    "member.mjs",
+    "Start-Windows.cmd",
+    "Member-Windows.cmd",
     "packages/core/src/",
     "packages/cli/bin/",
     "packages/cli/src/",
@@ -19,17 +23,19 @@
     "wrangler.jsonc",
     "README.md",
     "README.en.md",
-    "LICENSE"
+    "LICENSE",
+    "docs/index.html",
+    "build-demo.mjs"
   ],
   "author": "xy-tuoren",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xy-tuoren/agy-family.git"
+    "url": "git+https://github.com/DamienHarry/antigravity-family-pulse.git"
   },
   "bugs": {
-    "url": "https://github.com/xy-tuoren/agy-family/issues"
+    "url": "https://github.com/DamienHarry/antigravity-family-pulse"
   },
-  "homepage": "https://github.com/xy-tuoren/agy-family#readme",
+  "homepage": "https://github.com/DamienHarry/antigravity-family-pulse#readme",
   "keywords": [
     "antigravity",
     "google-one",
@@ -43,13 +49,20 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "start": "node start.mjs",
+    "demo": "node start.mjs --demo",
+    "member": "node member.mjs",
+    "test:pulse": "node --test test/pulse*.test.mjs",
+    "deploy:guided": "node packages/cli/bin/agy-family.mjs deploy",
     "test": "node --test test/*.test.mjs",
     "serve": "node packages/server-node/src/server.mjs",
     "cli": "node packages/cli/bin/agy-family.mjs",
     "version:bump": "node scripts/bump-version.mjs",
     "version:check": "node scripts/bump-version.mjs --check",
     "deploy": "npx wrangler d1 migrations apply DB --remote && npx wrangler deploy",
-    "deploy:cf": "bash scripts/cf-deploy.sh"
+    "deploy:cf": "bash scripts/cf-deploy.sh",
+    "build:demo": "node build-demo.mjs",
+    "check:demo": "node build-demo.mjs --check"
   },
   "cloudflare": {
     "bindings": {
@@ -57,8 +70,12 @@
         "description": "Strong secret password for unlocking the Family Group Manager Console (家庭组管理后台). Generate with `openssl rand -hex 16` or any long random passphrase."
       },
       "DB": {
-        "description": "Cloudflare D1 SQLite database storing anonymized hourly usage buckets, fair-use rules, and shared AI Credits snapshots."
+        "description": "Private D1 database for family membership, device metadata, quota snapshots and hourly aggregates. Use a dedicated database."
       }
     }
-  }
+  },
+  "private": true,
+  "contributors": [
+    "DamienHarry"
+  ]
 }
