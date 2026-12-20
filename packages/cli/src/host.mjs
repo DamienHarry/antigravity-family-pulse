@@ -478,7 +478,8 @@ export function buildWranglerConfig({
     name: sanitizeWorkerName(workerName),
     main: 'packages/worker/src/index.mjs',
     compatibility_date: '2025-05-01',
-    observability: { enabled: true },
+    // Minimize request logs containing single-use sign-in URLs on guided deployments.
+    observability: { enabled: false },
     triggers: { crons: ['0 */6 * * *'] },
     d1_databases: [
       {
