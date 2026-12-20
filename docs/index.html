@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>演示 · 星衡 · Antigravity Family Pulse</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#102d35">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><style>
+:root {
+  color-scheme:light; --bg:#f2f5f4; --card:#fff; --ink:#142f37; --soft:#526970; --border:#dce6e3;
+  --muted:#edf2f1; --accent:#016b59; --positive:#067461; --good:#dcf4e9; --aman:#8b4b0f;
+  --warn:#fff1da; --red:#ac3c31; --bad:#ffece7; --purple:#6553af; --mint:#daefe9; --iris:#eeebff;
+  --ring:#119b85; --shadow:0 4px 20px #16332c04; --focus:#0c67b3; --track:#e4ecea;
+}
+@media(prefers-color-scheme:dark) {
+  :root{color-scheme:dark;--bg:#091b20;--card:#122a31;--ink:#ebf4f3;--soft:#afc4c7;--border:#2b464b;
+  --muted:#1a353b;--accent:#76ebcc;--positive:#82ebd0;--good:#174439;--aman:#f6c482;--warn:#433326;
+  --red:#ffad9f;--bad:#512e2c;--purple:#c3b3ff;--mint:#1a433e;--iris:#312e51;--ring:#54c9b2;
+  --track:#25434b;--focus:#8fc7fa;--shadow:none}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main,header,footer{max-width:1120px;margin:auto;padding-inline:clamp(14px,4vw,42px)}
+main{min-height:56vh}header,.row,.tools,.spread,.brand,.person,.cluster,.stats,.meter-label{display:flex;align-items:center;gap:10px}
+header,.spread,.meter-label{justify-content:space-between}
+header{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:22px}
+footer{padding-top:24px;padding-bottom:max(36px,env(safe-area-inset-bottom));color:var(--soft);font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-weight:700;font-size:24px;line-height:1.22;letter-spacing:-.5px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px}
+a{color:var(--accent);text-underline-offset:4px}button,select,input,summary,a.btn{font:inherit;color:inherit;touch-action:manipulation}
+button,select,.btn,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,select,.btn,input{border:1px solid var(--border);border-radius:12px;min-height:44px;padding:0 14px;background:var(--card);font-weight:600}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+button:disabled{cursor:default;opacity:.55}button:active,.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+input{font-size:16px;font-weight:400;width:100%;padding:10px 12px}
+section{min-width:0}
+summary{min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'›';color:var(--soft);font-size:21px;line-height:1;align-self:center;justify-self:end}
+details[open]>summary::after{transform:rotate(90deg)}
+.brand img,.brand svg{width:44px;height:44px;border-radius:13px;flex:none}
+.brand b{display:block;letter-spacing:-.3px;font-size:18px}
+.brand small{display:block;font-size:11px;color:var(--soft);letter-spacing:.35px}
+.tools,.cluster{gap:7px;flex-wrap:wrap}.tools{justify-content:flex-end}
+.tools button,.tools .btn,.compact{font-size:14px;padding:0 12px}
+.primary,button.on{background:#123b42;color:#fff;border-color:#123b42}
+@media(prefers-color-scheme:dark){.primary,button.on{background:#94ead5;color:#102f36;border-color:#94ead5}}
+.mini,.sub,small{color:var(--soft);font-size:13px}.mini{font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;line-height:1.4;font-weight:600;color:var(--soft);background:var(--muted)}
+.good{background:var(--good);color:var(--positive)}.warn{background:var(--warn);color:var(--aman)}.bad{background:var(--bad);color:var(--red)}
+.note{padding:12px 15px;border-radius:14px;margin:12px 0;font-size:14px}
+.note a{color:inherit}.sub a,.mini a{font-weight:600}
+.panel,.pool{background:var(--card);border-radius:21px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.panel{padding:19px}.section-head{margin:24px 0 12px;gap:8px;flex-wrap:wrap}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.pool,.person{min-width:0}.pool{padding:18px;--tone:var(--accent);--tint:var(--mint)}
+.third{--tone:var(--purple);--tint:var(--iris)}
+.pool h2{color:var(--tone);font-size:18px}
+.pool-title{gap:8px}.model-symbol{width:14px;height:14px;border:3px solid var(--tone);border-radius:50%;display:inline-block;flex:none}
+.third .model-symbol{border-radius:4px;transform:rotate(45deg)}
+.windows{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 0 12px}
+.window{min-width:0}.metric{font-size:clamp(26px,4vw,39px);font-weight:680;letter-spacing:-1.2px;line-height:1.4;display:block}
+.metric small{font-size:.58em;margin-left:2px;color:inherit}.low{color:var(--red)}
+.track{height:7px;background:var(--track);border-radius:7px;position:relative;margin:6px 0;display:flex}
+.track i,.chart i{display:block;background:var(--tone,var(--ring));border-radius:6px}
+.track .danger{background:var(--red)}.track .hatch{background:repeating-linear-gradient(120deg,var(--tone) 0 2px,var(--tint) 2px 5px);opacity:.75}
+.track.empty{background:repeating-linear-gradient(120deg,var(--track) 0 4px,transparent 4px 7px)}
+.pool details{border-top:1px solid var(--border);margin-bottom:-8px}
+.pool summary,.help summary{font-weight:600;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:7px;color:var(--soft)}
+.diagnosis{padding:5px 0 10px;font-size:13px}.diagnosis p+p,.help p+p{margin-top:8px}
+.switch{display:flex;gap:3px;background:var(--muted);padding:3px;border-radius:14px;max-width:100%}
+.switch button{background:none;border-color:transparent;color:var(--soft);font-size:14px;font-weight:600;padding:0 15px;flex:auto;min-height:44px}
+.switch button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--border);box-shadow:0 1px 3px #0f272609}
+.list{padding:0;overflow:hidden}
+.list-top{padding:15px 18px 12px;gap:10px;flex-wrap:wrap}.list-top select{font-size:14px;max-width:100%;padding:0 9px}
+.list-top .mini{flex:1;min-width:140px}
+.member{border-top:1px solid var(--border);--tone:var(--accent);--tint:var(--mint)}
+.member summary{display:grid;grid-template-columns:minmax(135px,1.05fr) repeat(2,minmax(104px,1fr)) minmax(80px,.58fr) 14px;align-items:center;padding:16px 18px;gap:20px}
+.member[open] summary{background:var(--muted)}
+.person>div,.meter{min-width:0}
+.person b{display:block;font-size:16px;line-height:1.45}.person .mini{margin-top:3px}
+.avatar{display:flex;align-items:center;justify-content:center;flex:none;width:39px;height:39px;background:var(--mint);color:var(--accent);border-radius:13px;font-size:16px;font-weight:700}
+.a2,.a5{background:var(--iris);color:var(--purple)}.a3,.a6{background:var(--warn);color:var(--aman)}
+.meter-label{font-size:12px;gap:6px;color:var(--soft);flex-wrap:wrap}
+.meter-label strong{font-size:16px;color:var(--ink);letter-spacing:-.2px}
+.meter .track{height:6px}
+.meter .mini{display:block;color:var(--soft)}
+.meter .tag{color:var(--tone);font-weight:600}
+.meter .tag.exceed{color:var(--red)}
+.tok{justify-self:end;text-align:right}.tok b{display:block}.drill{padding:17px 20px 22px;background:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.subcard{padding:15px;background:var(--card);border-radius:15px;min-width:0}
+.subcard p,.subcard .stats{margin-top:7px}.stats{gap:8px;align-items:flex-start;flex-wrap:wrap}.stats div{flex:1;min-width:70px}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);height:112px;align-items:end;gap:5px;margin-top:12px}
+.chart div{display:grid;justify-items:center;gap:4px}
+.chart small{font-size:11px}.chart i{width:65%;max-width:26px;background:var(--ring);border-radius:5px 5px 1px 1px}
+.help{padding:8px 17px;margin-top:16px}.help p,.help ol{font-size:14px;color:var(--soft)}.help ol{padding-left:20px}
+.help li+li{margin-top:9px}.help details+details{border-top:1px solid var(--border)}.help details[open]{padding-bottom:16px}
+.gate{margin:32px auto 20px;max-width:570px;padding:26px}.gate p,.gate label,.gate .cluster,.gate .primary{margin-top:14px}
+.gate label{display:block;font-weight:600;margin-bottom:6px}.gate code,code{font:13px/1.6 ui-monospace,Consolas,monospace;background:var(--muted);border-radius:5px;padding:2px 5px}
+.gate button.primary{width:100%;min-height:48px}a.btn{color:var(--accent)}
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#activity{font-weight:600;color:var(--soft);font-size:13px}
+#info{margin-top:12px}#tokenPeriod{margin-bottom:10px}
+#message{font-size:13px}
+@media(hover:hover){summary:hover,button:not(.primary,.on):not(:disabled):hover,.btn:hover{background:var(--muted)}}
+@media(max-width:840px){
+ .overview{gap:10px}.pool{padding:14px}.windows{gap:11px}
+ .member summary{grid-template-columns:minmax(128px,1fr) 1fr 1fr 12px;gap:13px}.tok{display:none}
+ .drill{gap:12px}.list-top .mini{flex-basis:100%}
+}
+@media(max-width:700px){
+ header{padding-bottom:16px;gap:5px}.brand{gap:8px}.brand b{font-size:16px}.brand small{font-size:10px}.brand img,.brand svg{width:36px;height:36px}
+ h1{font-size:21px}.overview{grid-template-columns:1fr;gap:11px;margin-top:12px}
+ .pool{padding:14px 16px;border-radius:18px}.pool h2{font-size:16px}
+ .windows{gap:18px;padding:10px 0}.metric{font-size:30px}.section-head{margin-top:20px}
+ .pool summary{min-height:44px}
+ .member summary{padding:15px;grid-template-columns:1fr 1fr;gap:11px 18px;position:relative}
+ .person{grid-column:1/3;padding-right:80px}.member summary::after{position:absolute;top:23px;right:16px}
+ .tok{display:block;position:absolute;top:15px;right:36px}
+ .person b{font-size:15px}.drill{grid-template-columns:1fr;padding:0 12px 14px}
+ .list-top{padding:12px 14px;gap:9px}.list-top select{font-size:16px;max-width:55%}.list-top .compact{padding-inline:10px}
+ .switch{width:100%}.switch button{padding:0 9px}
+ .meter-label{display:block}.meter-label strong{display:block;font-size:18px}
+ .gate{padding:19px;margin-top:12px}
+ .tools{gap:5px}.tools button,.tools .btn{padding-inline:10px;font-size:13px}
+ .chart small{font-size:10px}.subcard{padding:13px}
+ footer .spread{flex-wrap:wrap}.mini{line-height:1.45}.btn{font-size:14px}
+}
+@media(max-width:370px){
+ .brand small{display:none}.pool{padding:12px}.person{gap:7px}.person b{font-size:14px}.avatar{width:32px;height:35px}
+ .member summary{padding-inline:12px;column-gap:10px}.list-top .compact{padding:0 8px}
+ .chart{gap:1px}.subcard{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header .tools,footer,.help,.gate,.filters,button,select{display:none!important}body{background:white;color:black}.member,.pool{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 192 192" aria-hidden="true"><rect width="192" height="192" fill="#102d35"/><g fill="none" stroke-width="10" transform="rotate(-32 96 96)"><ellipse cx="96" cy="96" rx="72" ry="33" stroke="#70e4c5"/><path stroke="#fffdf3" d="M64 87a33 70 0 1 1 63 25M119 143a33 70 0 0 1-51-9" stroke-linecap="round"/></g><circle cx="96" cy="96" r="12" fill="#f7ba6c"/></svg>
+    <div><b>星衡</b><small>Family Pulse</small></div>
+  </div>
+  <div class="tools">
+    <button id="mask" hidden aria-pressed="false">隐去姓名</button>
+    <button id="refresh" class="primary" hidden>刷新</button>
+  </div>
+</header>
+<main>
+  <noscript><p class="note warn">请启用 JavaScript 来查看看板。</p></noscript>
+  <div id="notice" class="note warn" hidden role="status"></div>
+  <div id="message" class="note" role="status" aria-live="polite">正在读取看板…</div>
+  
+  <div id="board" hidden>
+    <div class="spread" style="flex-wrap:wrap">
+      <h1>家庭共享额度</h1><span class="sub" id="updated"></span>
+    </div>
+    <div id="cards" class="overview"></div>
+    <div id="info"></div>
+    <div class="spread section-head">
+      <h2 id="memberTitle">成员用量</h2>
+      <div class="switch" role="group" aria-label="成员用量指标" id="tabs">
+        <button data-metric="week" aria-pressed="true">本轮周池</button>
+        <button data-metric="five" aria-pressed="false">5 小时</button>
+        <button data-metric="tokens" aria-pressed="false">Token</button>
+      </div>
+    </div>
+    <div class="filters" id="tokenPeriod" hidden>
+      <div class="switch" role="group" aria-label="本机上报统计时段" id="period">
+        <button data-period="today" aria-pressed="true">今天</button>
+        <button data-period="7d" aria-pressed="false">近 7 天</button>
+        <button data-period="30d" aria-pressed="false">近 30 天</button>
+      </div>
+      <span id="activity"></span>
+    </div>
+    <section class="panel list">
+      <div class="spread list-top">
+        <span class="mini" id="caption"></span>
+        <select id="sort" aria-label="成员排序">
+          <option value="seat">成员顺序</option><option value="gemini">Gemini 优先</option>
+          <option value="thirdParty">第三方优先</option><option value="tokens">Token 降序</option><option value="sync">最久未同步</option>
+        </select>
+        <button id="issues" class="compact" aria-pressed="false">只看提醒</button>
+      </div>
+      <div id="list"></div>
+    </section>
+    <div class="spread section-head">
+      <button class="compact" id="report">导出 CSV</button>
+      <div class="cluster" id="onlineTools">
+        <button id="auto" class="compact" aria-pressed="true">自动刷新 · 60 秒</button>
+        <button id="exit" class="compact">退出</button>
+      </div>
+    </div>
+  </div>
+  <section class="panel help">
+    <details><summary>这些百分比是怎么算的？</summary>
+      <p>顶部显示全家还剩多少。成员行显示估计用了整个池的多少。例如约定份额 20%，已用 8%，相当于用掉个人约定的 40%。Gemini 和第三方的额度独立核算。</p>
+      <p>周池沿用服务端按模型与用量权重估算的结果。部分设备未同步时会标为暂估。无法归属的下降单独提示。每个池的重置时间可能不同。</p>
+      <p>5 小时估算把完整小时的用量计入，跨边界的小时按可能计入的最小值和最大值给出区间。缺重置时间、设备未齐或模型无法识别时保留空缺。区间端点不能相加。</p>
+      <p>Token 包含输入、输出及缓存读取。未接入的设备无法统计。统计天数按看板时区，重置时刻按本机时区。Google One 额外 AI 积分另行核算。</p>
+    </details>
+    <details><summary>如何接入家庭成员、恢复同步？</summary>
+      <ol>
+        <li>组长先在完整看板里添加成员，每人一个席位，建议绑定本人家庭账号。</li>
+        <li>经成员同意，在每台使用 Antigravity 的电脑上用对应邀请加入。不要把邀请或登录链接发到公开仓库。</li>
+        <li>成员可运行 <code>agy-family sync --refresh-quota</code>，核对当前 Google 账号和最近同步时间。看板刷新只拉取已上报的数据。</li>
+        <li>手机使用 Safari 菜单中的“共享” → “添加到主屏幕”。若主屏幕应用需要重新登录，请在已加入的电脑上运行 <code>agy-family open --link</code> 并粘贴新链接。</li>
+      </ol>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="spread"><span>Family Pulse · 独立社区项目</span><a href="https://github.com/DamienHarry/antigravity-family-pulse" rel="noreferrer">查看项目与安装方法</a></div>
+</footer>
+<script>(() => {
+'use strict';
+const demo = true;
+
+'use strict';
+const $ = id => document.getElementById(id);
+const names = { gemini: 'Gemini', thirdParty: 'Claude / GPT' };
+const periods = { today:'今天', '7d':'近 7 天', '30d':'近 30 天' };
+const reasons = {
+  coverage:'设备尚未同步齐', 'no-matching-usage':'暂无对应上报记录', missing:'暂无读数',
+  expired:'已到重置时间，待刷新', unverified:'来源待核对', 'unverified-quota':'来源待核对',
+  stale:'读数已过期', 'stale-quota':'读数已过期', 'no-reset':'缺少重置时间',
+  'no-range':'记录范围不足', 'unknown-model':'模型或权重未识别', 'weekly-empty':'本周额度已用完',
+};
+const origins = { manual:'手工录入', cli:'官方 CLI', status:'官方状态栏', sync:'同步读数' };
+let data = null, metric = 'week', period = 'today', masked = false, issues = false;
+let localAt = 0, selected = 'seat', paused = false;
+const text = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+})[c]);
+const nice = n => Number(n.toFixed(1)).toString();
+const pc = n => n == null ? '—' : nice(n) + '%';
+const width = n => Math.max(0, Math.min(100, Number(n) || 0));
+const tokens = n => n >= 1e9 ? nice(n / 1e9) + 'B' : n >= 1e6 ? nice(n / 1e6) + 'M' : n >= 1000 ? nice(n / 1000) + 'K' : String(n);
+const serverTime = () => data.at + Math.max(0, Date.now() - localAt);
+const pill = (value, mode = '') => '<span class="pill ' + mode + '">' + text(value) + '</span>';
+const who = m => masked ? '成员 ' + m.seat : m.name;
+const human = t => new Date(t).toLocaleString('zh-CN', { month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false });
+function duration(ms) {
+  const min = Math.ceil(ms / 60000);
+  if (min < 1) return '不足 1 分钟';
+  if (min < 60) return min + ' 分钟';
+  const hours = Math.floor(min / 60);
+  return hours >= 24 ? Math.floor(hours / 24) + ' 天 ' + hours % 24 + ' 时' : hours + ' 时 ' + min % 60 + ' 分';
+}
+function ago(time) {
+  if (!time) return '尚未同步';
+  const elapsed = serverTime() - time;
+  return elapsed < 60000 ? '刚刚' : duration(elapsed) + '前';
+}
+function status(win) {
+  if (win.state !== 'ok') return win.state;
+  if (win.reset && win.reset <= serverTime()) return 'expired';
+  return serverTime() - win.observed > data.staleMs ? 'stale' : 'ok';
+}
+const available = win => status(win) === 'ok';
+const weeklyOut = pool => available(pool.weekly) && pool.weekly.left === 0;
+function rangeLabel(r) {
+  return !r ? '—' : r[0] === r[1] ? pc(r[0]) : nice(r[0]) + '–' + pc(r[1]);
+}
+function bar(value, high, danger) {
+  if (value == null) return '<div class="track empty" aria-hidden="true"></div>';
+  const rest = width(high) - width(value);
+  return '<div class="track" aria-hidden="true"><i class="' + (danger ? 'danger' : '') + '" style="width:' +
+    width(value) + '%"></i>' + (rest > 0 ? '<i class="hatch" style="width:' + rest + '%"></i>' : '') + '</div>';
+}
+function slot(w, label, blocked) {
+  const fresh = available(w), usable = fresh && !blocked;
+  const low = usable && w.left <= 20;
+  const line = blocked ? '周额度已用完' : !fresh ? reasons[status(w)] :
+    w.reset ? duration(w.reset - serverTime()) + '后重置' : '暂无重置时间';
+  return '<div class="window"><div class="sub">' + label + '剩余</div><strong class="metric' +
+    (low ? ' low' : '') + '">' + (usable ? nice(w.left) + '<small>%</small>' : '—') + '</strong>' +
+    bar(usable ? w.left : null, null, low) + '<div class="mini">' + text(line) + '</div></div>';
+}
+function reading(w, label) {
+  const note = [];
+  if (w.left != null) note.push(pc(w.left) + ' · ' + origins[w.source]);
+  if (w.observed && w.left != null) note.push(human(w.observed) + ' 采集');
+  if (w.reset) note.push(human(w.reset) + ' 重置');
+  if (w.expected) note.push('同步覆盖 ' + w.covered + '/' + w.expected);
+  if (!available(w)) note.push(reasons[status(w)]);
+  if (w.reason && available(w)) note.push(reasons[w.reason]);
+  if (w.unassigned) note.push(pc(w.unassigned) + ' 尚未归属');
+  if (w.awaiting) note.push(pc(w.awaiting) + ' 等待补传');
+  return '<p><b>' + label + '</b>　' + text(note.join(' · ')) + '</p>';
+}
+function poolCard(key) {
+  const p = data.pools[key], w = p.weekly, f = p.five;
+  const ok = [w, f].filter(available);
+  const low = ok.some(v => v.left <= 20), empty = ok.some(v => v.left === 0);
+  const limited = !ok.length ? pill('待同步') : empty ? pill('已用完', 'bad') :
+    low ? pill('余额较低', 'warn') : ok.length === 1 ? pill('部分读数') : pill('读数有效','good');
+  const manual = ok.some(v => v.source === 'manual');
+  const freshness = ok.length ? (manual ? '含手工读数 · ' : '') + '采集于 ' +
+    ago(Math.min(...ok.map(v => v.observed))) + ' · 详情' : '查看同步原因';
+  return '<section class="pool ' + (key === 'gemini' ? '' : 'third') + '"><div class="spread">' +
+    '<h2 class="row pool-title"><i class="model-symbol" aria-hidden="true"></i>' + names[key] + '</h2>' + limited + '</div>' +
+    '<div class="windows">' + slot(w, '本周', false) + slot(f, '5 小时', weeklyOut(p)) + '</div>' +
+    '<details data-id="' + key + '"><summary>' + text(freshness) + '</summary><div class="diagnosis">' +
+    reading(w, '周池') + reading(f, '5 小时') + '</div></details></section>';
+}
+function memberIssue(m) {
+  if (m.account === 'mismatch') return '账号不符';
+  if (m.locked) return '已限制';
+  if (!m.seen) return '待接入';
+  for (const k of Object.keys(names)) {
+    const p = m.pools[k];
+    if (available(data.pools[k].weekly) && p.status === 'over') return '超出约定';
+  }
+  if (Object.values(m.pools).some(p => p.behind || p.shortBehind)) return '待补传';
+  if (m.presence === 'offline') return '长时间未同步';
+  if (m.account === 'unknown') return '账号待核对';
+  if (m.account === 'unbound') return '未绑定账号';
+  return '';
+}
+function usage(m, k) {
+  const p = m.pools[k], pool = data.pools[k];
+  const used = available(pool.weekly) ? p.used : null;
+  const range = available(pool.five) && !weeklyOut(pool) ? p.range : null;
+  return { used, range };
+}
+function meter(m, key) {
+  const p = m.pools[key], pool = data.pools[key], five = metric === 'five';
+  const { used, range } = usage(m, key);
+  let label, value, upper, note;
+  const over = !five && used != null && p.status === 'over';
+  if (five) {
+    label = rangeLabel(range); value = range?.[0]; upper = range?.[1];
+    note = range ? (range[0] === range[1] ? '占 5 小时池' : '估计区间') :
+      !m.seen ? '尚未接入' : !available(pool.five) ? reasons[status(pool.five)] : reasons[pool.why] || '待核对';
+  } else {
+    value = used; label = pc(used);
+    note = used == null ? (!m.seen ? '尚未接入' : !available(pool.weekly) ? reasons[status(pool.weekly)] : '待核对') :
+      p.unlimited ? '不设上限' : p.cap == null ? '占周池' :
+        (p.provisional ? '暂估' : over ? '超出' : p.status === 'full' ? '已达' : '约定') + ' · ' + pc(p.cap);
+  }
+  return '<div class="meter ' + (key === 'gemini' ? '' : 'third') + '"><div class="meter-label"><span>' + names[key] +
+    '</span><strong>' + label + '</strong></div>' + bar(value, upper, over) + '<span class="mini tag' +
+    (over ? ' exceed' : '') + '">' + text(note) + '</span></div>';
+}
+function numberCell(title, stat, share) {
+  return '<div class="meter"><div class="meter-label"><span>' + title + '</span><strong>' + text(stat) +
+    '</strong></div>' + bar(share) + '<span class="mini">' + (share == null ? '暂无占比' : '占上报量 ' + pc(share)) + '</span></div>';
+}
+function member(m, total, steps) {
+  const issue = memberIssue(m);
+  const id = 'seat-' + m.seat;
+  const badge = issue ? pill(issue, issue === '超出约定' ? 'bad' : 'warn') :
+    pill(m.presence === 'online' ? '近期同步' : '空闲', m.presence === 'online' ? 'good' : '');
+  const dayMax = Math.max(1, ...m.history);
+  const chart = m.history.map((v, i) => '<div aria-label="' + text(data.dates[i]) + ' ' + v + ' Token"><small>' +
+    tokens(v) + '</small><i style="height:' + Math.max(1, Math.round(63 * v / dayMax)) + 'px"></i><small>' +
+    text(data.dates[i].slice(-2)) + '</small></div>').join('');
+  const showTokens = metric === 'tokens';
+  const meters = showTokens ?
+    numberCell(periods[data.period] + ' Token', tokens(m.tokens), total > 0 ? m.tokens * 100 / total : null) +
+    numberCell('交互轮数', m.steps.toLocaleString(), steps > 0 ? m.steps * 100 / steps : null) :
+    meter(m, 'gemini') + meter(m, 'thirdParty');
+  const detail = Object.keys(names).map(k => {
+    const p = m.pools[k], u = usage(m, k);
+    const ratio = p.cap && !p.unlimited && u.used != null ? u.used * 100 / p.cap : null;
+    const tags = [names[k] + (p.provisional ? ' 暂估' : ''), '占周池 ' + pc(u.used)];
+    if (ratio != null) tags.push('占个人约定 ' + pc(ratio));
+    if (p.cap === 0) tags.push('未分配周份额');
+    tags.push('5 小时 ' + rangeLabel(u.range));
+    if (p.behind || p.shortBehind) tags.push('等待设备补传');
+    return '<p class="sub">' + text(tags.join(' · ')) + '</p>';
+  }).join('');
+  const account = { verified:'已核对', mismatch:'账号不符，请切回家庭账号', unknown:'待核对账号', unbound:'未绑定账号，切号可能混算' };
+  const trend = data.dates.length ? text(data.dates[0] + ' 至 ' + data.dates[data.dates.length - 1]) : '';
+  return '<details class="member" data-id="' + id + '"><summary><div class="person">' +
+    '<span class="avatar a' + m.seat + '">' + String(m.seat).padStart(2,'0') + '</span>' +
+    '<div><b>' + text(who(m)) + (m.me && !masked ? ' · 我' : '') + '</b><div class="mini">' + badge +
+    '</div></div></div>' + meters + '<div class="tok"><b>' + (showTokens ? m.devices + ' 台' : tokens(m.tokens)) +
+    '</b><small>' + (showTokens ? '已接入' : periods[data.period] + ' Token') + '</small></div></summary>' +
+    '<div class="drill"><div class="subcard"><h3>用量明细</h3>' +
+    '<p class="sub">' + (!masked && m.manager ? '组长 · ' : '') + text(account[m.account]) + ' · ' + m.devices + ' 台 · ' + text(ago(m.seen)) + '</p>' + detail +
+    '<p class="mini">' + periods[data.period] + ' · ' + m.tokens.toLocaleString() + ' Token · ' + m.steps.toLocaleString() + ' 轮</p>' +
+    '<div class="stats">' + [['输入',m.input],['输出',m.output],['缓存读取',m.cache]].map(([k,v]) =>
+      '<div><small>' + k + '</small><br><b>' + v.toLocaleString() + '</b></div>').join('') + '</div>' +
+    (m.models.length && !masked ? '<p class="mini">主要模型　' + m.models.map(text).join(' · ') + '</p>' : '') + '</div>' +
+    '<div class="subcard"><h3>近七天上报的 Token</h3><p class="mini">' + trend + ' · 按看板时区</p>' +
+    (chart ? '<div class="chart">' + chart + '</div>' : '<p class="sub">暂无趋势</p>') + '</div></div></details>';
+}
+function noticeLine() {
+  const notes = [];
+  if (data.access === 'public') notes.push('当前部署允许匿名查看。建议组长改为仅限登录访问。');
+  if (!data.members.length) notes.push('还没有成员。请在完整看板添加自己的席位，再逐个邀请家人。');
+  if (data.mode !== 'subscription') notes.push('尚未取得可分摊的周额度。可先选 Token 查看上报记录。');
+  for (const k of Object.keys(names)) {
+    const p = data.pools[k], w = p.weekly;
+    if (metric === 'five') {
+      const why = weeklyOut(p) ? 'weekly-empty' : !available(p.five) ? status(p.five) : p.why;
+      if (why) notes.push(names[k] + ' · ' + (reasons[why] || '待核对') + '。');
+    } else if (metric === 'week') {
+      if (w.unassigned || w.awaiting || w.warning) {
+        const gap = [w.unassigned && pc(w.unassigned) + ' 未归属', w.awaiting && pc(w.awaiting) + ' 待补传'].filter(Boolean);
+        notes.push(names[k] + ' · ' + (gap.join('，') || '部分消耗归属不明') + '。');
+      } else if (w.reason && available(w)) notes.push(names[k] + ' · ' + reasons[w.reason] + '。');
+    }
+  }
+  const n = data.members.filter(m => (m.pools.gemini.behind || m.pools.thirdParty.behind)).length;
+  if (n && metric === 'week') notes.push('还有 ' + n + ' 人未同步齐，暂估结果可能变化。');
+  return notes.length ? '<div class="note warn">' + notes.map(text).join(' ') + '</div>' : '';
+}
+function updateList(root, html) {
+  const expanded = new Set([...root.querySelectorAll('details[open]')].map(e => e.dataset.id));
+  const focusID = root.contains(document.activeElement) && document.activeElement.closest('details')?.dataset.id;
+  root.innerHTML = html;
+  root.querySelectorAll('details').forEach(d => {
+    if (expanded.has(d.dataset.id)) d.open = true;
+    if (focusID === d.dataset.id) d.querySelector('summary').focus({ preventScroll:true });
+  });
+}
+function toggleBtn(id, value, title) {
+  const b = $(id);
+  b.setAttribute('aria-pressed', String(value));
+  b.classList.toggle('on', value);
+  b.textContent = title;
+}
+function groupButtons(id, attr, value) {
+  $(id).querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el.dataset[attr] === value)));
+}
+function ordering(a,b) {
+  if (selected === 'seat') return a.seat - b.seat;
+  if (selected === 'tokens') return b.tokens - a.tokens || a.seat - b.seat;
+  if (selected === 'sync') return (a.seen || 0) - (b.seen || 0) || a.seat - b.seat;
+  const score = m => {
+    const u = usage(m,selected);
+    return (metric === 'five' ? u.range?.[1] : u.used) ?? -1;
+  };
+  return score(b) - score(a) || a.seat - b.seat;
+}
+function render() {
+  if (!data) return;
+  $('board').hidden = false;
+  $('mask').hidden = false;
+  $('updated').textContent = demo ? '仅供演示 · 模拟数据' : '看板更新于 ' + human(data.at);
+  updateList($('cards'), Object.keys(names).map(poolCard).join(''));
+  const total = data.members.reduce((n,m) => m.tokens + n,0);
+  const steps = data.members.reduce((n,m) => m.steps + n,0);
+  const visible = data.members.filter(m => !issues || memberIssue(m)).sort(ordering);
+  const cnt = data.members.filter(memberIssue).length;
+  const online = data.members.filter(m => m.presence === 'online').length;
+  $('memberTitle').textContent = '成员用量 · ' + data.members.length + ' 人';
+  $('caption').textContent = metric === 'week' ? '估计占整个周池的比例 · 横条按全池 100% 显示' :
+    metric === 'five' ? '占 5 小时池的估计范围 · 斜纹为不确定部分' :
+    '仅含已接入设备的上报记录，按看板时区汇总';
+  $('activity').textContent = tokens(total) + ' Token · ' + steps.toLocaleString() + ' 轮 · ' + online + ' 人近期同步';
+  $('info').innerHTML = noticeLine();
+  $('tokenPeriod').hidden = metric !== 'tokens';
+  groupButtons('tabs','metric',metric);
+  groupButtons('period','period',data.period);
+  toggleBtn('mask',masked, masked ? '显示姓名' : '隐去姓名');
+  toggleBtn('issues',issues, issues ? '显示全部' : '只看提醒 ' + cnt);
+  $('issues').disabled = !cnt && !issues;
+  $('issues').title = issues ? '显示所有成员' : '只看需要关注的成员';
+  $('sort').value = selected;
+  for (const opt of $('sort').options) {
+    if (names[opt.value]) {
+      opt.disabled = metric === 'tokens';
+      opt.textContent = (opt.value === 'gemini' ? 'Gemini' : '第三方') + (metric === 'five' ? '上界降序' : '降序');
+    }
+  }
+  $('report').disabled = visible.length === 0;
+  updateList($('list'), visible.length ? visible.map(m => member(m,total,steps)).join('') :
+    '<p class="panel sub">' + (issues ? '当前没有符合筛选的成员。' : '等待第一位成员加入。') + '</p>');
+}
+function safeCell(value) {
+  let s = String(value ?? '').replace(/[\r\n\t]/g, ' ');
+  if (/^[\s\u200B-\u200F\uFEFF]*[=+\-@＝＋－＠]/u.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g,'""') + '"';
+}
+function makeCsv() {
+  const table = [['看板更新 UTC','成员','时段','Token','轮数','最近同步 UTC','模型池','周池剩余 %','周占用估计 %','约定 %','状态','5h 剩余 %','5h 下界 %','5h 上界 %','5h 说明']];
+  for (const m of data.members.filter(m => !issues || memberIssue(m)).sort(ordering)) {
+    for (const k of Object.keys(names)) {
+      const p = data.pools[k], item = m.pools[k], u = usage(m,k);
+      table.push([new Date(data.at).toISOString(),who(m),periods[data.period],m.tokens,m.steps,
+        m.seen ? new Date(m.seen).toISOString() : '',names[k],available(p.weekly) ? p.weekly.left : '',u.used,item.cap,
+        u.used == null ? '待核对' : item.provisional ? '暂估' : '估算',
+        available(p.five) && !weeklyOut(p) ? p.five.left : '',u.range?.[0],u.range?.[1],
+        u.range ? '估算' : reasons[p.why] || '待核对']);
+    }
+  }
+  return '\uFEFF' + table.map(row => row.map(safeCell).join(',')).join('\r\n');
+}
+$('report').onclick = () => {
+  if (!data) return;
+  const url = URL.createObjectURL(new Blob([makeCsv()], {type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'family-pulse-' + (demo ? 'demo-' : '') + data.period + '.csv';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+};
+$('mask').onclick = () => { masked = !masked; render(); };
+$('issues').onclick = () => { issues = !issues; render(); };
+$('sort').onchange = e => { selected = e.target.value; render(); };
+$('tabs').onclick = e => {
+  if (!e.target.dataset.metric) return;
+  metric = e.target.dataset.metric;
+  if (metric === 'tokens' && names[selected]) selected = 'tokens';
+  render();
+};
+$('period').onclick = e => {
+  if (!e.target.dataset.period || period === e.target.dataset.period) return;
+  period = e.target.dataset.period;
+  load();
+};
+function message(value, cls='warn') {
+  $('message').hidden = !value;
+  $('message').textContent = value;
+  $('message').className = 'note ' + cls;
+}
+
+
+// No credentials, storage, HTTP client or live endpoints are included here.
+function load() {
+  const at = Date.now(), h = 3600000;
+  const dates = Array.from({length:7}, (_,i) => new Date(at+(i-6)*24*h).toISOString().slice(5,10));
+  const w = (left,delay,age,missing=0) => ({
+    left,reset:at+delay*h,observed:at-age*60000,source:'cli',state:'ok',covered:6-missing,expected:6,
+    reason:missing?'coverage':null,unassigned:null,awaiting:missing?3:null,warning:false,
+  });
+  const pools = {
+    gemini:{weekly:w(59,69,7),five:w(74,2.2,4),why:null},
+    thirdParty:{weekly:w(18,43,9,1),five:w(46,1.5,6,1),why:'coverage'},
+  };
+  const members = ['云杉','青禾','小满','月白','南星','海盐'].map((name,i) => {
+    const history = [2,5,3,6,4,2,7].map((n,j) => (1 + (n * (i+2) + j * 3) % 13) * (6-i) * 5760);
+    const total = history.reduce((a,b) => a+b,0);
+    const n = period === 'today' ? history[6] : period === '7d' ? total : total*4;
+    const use = (used,cap,range,other=false) => ({
+      used, cap, range, provisional:other, behind:other && i===4, shortBehind:other && i===4,
+      status:other?'provisional':used>cap?'over':'ok', unlimited:false,
+    });
+    return {
+      seat:i+1,name,manager:i===0,me:i===1,seen:at-[3,5,8,2,2900,4][i]*60000,account:'verified',
+      presence:i===4?'offline':'online',devices:i===1?2:1,locked:false,tokens:n,input:n/2,output:n/4,cache:n/4,
+      steps:Math.ceil(n/9600),history,models:['Gemini','Claude'],
+      pools:{
+        gemini:use([13.2,11.8,6,4,3.5,2.5][i],[20,10,20,15,20,15][i],[[8.4,10.1],[5,8],[3.2,4],[2,3.5],[1,2],[1.5,2]][i]),
+        thirdParty:use([18,16.5,15,12.5,9,8][i],[20,20,15,15,15,15][i],null,true),
+      },
+    };
+  });
+  data = {version:1,mode:'subscription',staleMs:2*h,at,period,dates,pools,members,access:'cli-only',logged:false};
+  localAt = at;
+  $('onlineTools').hidden = true;
+  $('notice').hidden = false;
+  $('notice').textContent = '交互演示 · 下方为 6 位虚构成员，所有数值均为示例。可切换指标、展开姓名或导出示例。';
+  message('');
+  render();
+}
+load();
+
+})();</script>
+</body>
+</html>
