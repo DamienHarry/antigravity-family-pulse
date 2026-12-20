@@ -38,7 +38,12 @@ function verify() {
     .filter(f => f.endsWith('.test.mjs') && (!pulse || f.startsWith('pulse')))
     .sort().map(f => join('test',f));
   if (tests.length < 2) throw Error('Missing test files. Extract the entire project before running tests.');
-  const scratch = mkdtempSync(join(tmpdir(),'family-pulse-tests-'));
+  // The POSIX simulation of Windows .cmd launchers needs an ASCII base
+  // for its fallback directory. The fixture itself still exercises spaces
+  // and Unicode, as does the repository path when extracted there.
+  const base = tmpdir();
+  const testRoot = process.platform !== 'win32' && /[^A-Za-z0-9_./-]/.test(base) ? '/tmp' : base;
+  const scratch = mkdtempSync(join(testRoot,'family-pulse-tests-'));
   try {
     const home = join(scratch,'home');
     const temp = join(scratch,'tmp');
