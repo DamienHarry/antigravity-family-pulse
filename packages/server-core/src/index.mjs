@@ -1,3 +1,4 @@
+import { pulseApi, pulseAsset } from './pulse.mjs';
 import { deviceVersionReports } from './version-reports.mjs';
 import { USAGE_SOURCES } from '../../core/src/usage-sources.mjs';
 // Framework-free Web Standard Fetch API server shared across Cloudflare Workers (D1)
@@ -67,6 +68,12 @@ export function createApp({
   autoMigrate = true,
   authRateLimit = { maxFailures: 5, windowMs: 120_000, lockMs: 60_000 },
 } = {}) {
+  // For hosted deployments a fresh board is private. Explicit database settings
+  // and the built-in view password still take precedence. Library embedders keep
+  // their existing createApp defaults.
+  if (runtime === 'node-sqlite' || runtime === 'cloudflare-workers') {
+    envDefaults = { boardAccessMode: envDefaults.boardViewKey ? 'public' : 'cli-only', ...envDefaults };
+  }
   let migrated = false;
   const auth = createAuthHelpers({ db, adminKey, publicBaseUrl, authRateLimit });
   const ctx = { db, adminKey, publicBaseUrl, envDefaults, runtime, serverVersion, fetchFn, auth };
@@ -98,8 +105,17 @@ export function createApp({
       return res;
     };
 
+    if (isGetOrHead && (path === '/pulse' || path.startsWith('/pulse/'))) {
+      return withTransportHeaders(pulseAsset(path));
+    }
+    if (path === '/api/pulse' && !isGetOrHead) {
+      const options = request.method === 'OPTIONS';
+      return withTransportHeaders(jsonRes(options ? null : { error: 'Read only.' }, options ? 204 : 405,
+        { Allow: 'GET, HEAD, OPTIONS' }, { allowCors: false }));
+    }
+
     if (request.method === 'OPTIONS') {
-      return withTransportHeaders(jsonRes(null, 204, {}, { allowCors: !isSameOriginOnlyPath(path) }));
+      return withTransportHeaders(jsonRes(null, 204, {}, { allowCors: path !== '/api/pulse' && !isSameOriginOnlyPath(path) }));
     }
 
     try {
@@ -111,13 +127,17 @@ export function createApp({
           { error: '数据库初始化失败，请稍后重试' },
           503,
           { 'Retry-After': '5' },
-          { allowCors: !isSameOriginOnlyPath(path) },
+          { allowCors: path !== '/api/pulse' && !isSameOriginOnlyPath(path) },
         ),
       );
     }
     const now = nowFn();
 
     const handleRequest = async () => {
+      if (isGetOrHead && path === '/api/pulse') {
+        return pulseApi({ request, url, ctx, now });
+      }
+
       // Health check
       if (isGetOrHead && path === '/health') {
         return jsonRes({ ok: true, version: serverVersion, runtime, time: now });
@@ -201,6 +221,13 @@ export function createApp({
 
       // Dashboard Shell HTML (isolate-cached inline bundle by default; `?assets=external` enables external immutable bundles + strict script-src 'self')
       if (isGetOrHead && path === '/') {
+        // Never forward invitation parameters. A bookmark to /?classic=1 always
+        // opens the full console, including on a phone.
+        if (!url.search && /Android|iPhone|iPod|Mobile/i.test(request.headers.get('user-agent') || '')) {
+          return new Response(null, { status:302, headers:{
+            Location: '/pulse', Vary:'User-Agent', 'Cache-Control':'no-store', 'Referrer-Policy':'no-referrer',
+          } });
+        }
         const settings = await loadSettings(db, envDefaults, { includePricing: false });
         const useExternal = url.searchParams.get('assets') === 'external';
         return htmlRes(
@@ -339,7 +366,7 @@ export function createApp({
       return withTransportHeaders(await handleRequest());
     } catch (err) {
       if (err instanceof HttpError) {
-        const allowCors = !isSameOriginOnlyPath(path);
+        const allowCors = path !== '/api/pulse' && !isSameOriginOnlyPath(path);
         return withTransportHeaders(jsonRes({ error: err.message }, err.status, {}, { allowCors }));
       }
       console.error('[agy-family] request failed', err);
