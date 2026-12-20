@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
-import { selectMemberAction, parseMemberInvite } from '../member.mjs';
+import { selectMemberAction, parseMemberInvite, showPhone, phoneMatrixText } from '../member.mjs';
 import { encodeInviteUri, decodeInviteInput } from '../packages/core/src/invite.mjs';
 import { createApp } from '../packages/server-core/src/index.mjs';
 import { createSqliteAdapter } from '../packages/server-node/src/db-sqlite.mjs';
@@ -63,7 +63,7 @@ test('remote joining uses HTTPS, while a same-computer board works over loopback
 });
 
 test('quick actions use a read-only phone login, refresh and offline diagnostics',async()=>{
-  assert.deepEqual((await run('3')).args,['open','--joined','--readonly','--link']);
+  assert.deepEqual((await run('3')).args,['phone']);
   assert.deepEqual((await run('2')).args,['sync','--refresh-quota']);
   assert.deepEqual((await run('4')).args,['doctor','--offline']);
   assert.deepEqual((await run('0')).args,[]);
@@ -97,4 +97,50 @@ test('on fresh hosted boards the release feed also needs authentication',async t
     assert.equal((await app(new Request(board+'/api/release/latest'))).status,401);
     assert.equal(checks,0);
   }
+});
+
+test('a local QR represents only the short-lived read-only ticket, never a member token',async()=>{
+  const token='agf_'+'a'.repeat(48), ticket='agt_'+'b'.repeat(48);
+  const enterUrl=board+'/auth/enter?t='+ticket;
+  const opts={ memberships:[{url:board,token}],request:async options=>{
+    assert.deepEqual(options,{url:board,token,readonly:true,ttlSec:300});
+    return {ticket,scope:'member',enterUrl};
+  }};
+  const rows=[];
+  await showPhone(()=>assert.fail(),v=>rows.push(v),opts);
+  const qr=phoneMatrixText(enterUrl);
+  assert.ok(qr.includes('█') && qr.includes('▀') && qr.includes('▄'));
+  assert.ok(rows.includes(qr));
+  assert.ok(rows.includes(enterUrl));
+  assert.ok(!rows.join('').includes(token));
+  const narrow=[];
+  await showPhone(()=>assert.fail(),v=>narrow.push(v),{...opts,columns:20});
+  assert.ok(narrow.includes(enterUrl) && !narrow.includes(qr));
+});
+
+test('a QR cannot point to a different site, use plain remote HTTP or encode an admin session',async()=>{
+  const ticket='agt_'+'a'.repeat(48), token='agf_'+'a'.repeat(48);
+  const enterUrl=board+'/auth/enter?t='+ticket;
+  for(const [url,scope,target] of [[board,'admin',enterUrl],[board,'member',enterUrl+'#secret'],
+      [board,'member',enterUrl.replace('family.','other.')],['http://family.example.test','member',enterUrl]]) {
+    const opts={memberships:[{url,token}],request:async()=>({scope,ticket,enterUrl:target})};
+    await assert.rejects(()=>showPhone(()=>assert.fail(),()=>assert.fail(),opts));
+  }
+});
+
+test('people with multiple boards choose a destination before any login ticket is requested',async()=>{
+  const target='https://two.example.test';
+  const memberships=[{url:board,token:'one'},{url:target,token:'two'}];
+  let count=0;
+  const request=async options=>{
+    count++;
+    assert.equal(options.url,target);
+    assert.equal(options.token,'two');
+    const ticket='agt_'+'e'.repeat(48);
+    return {scope:'member',ticket,enterUrl:target+'/auth/enter?t='+ticket};
+  };
+  await showPhone(async()=>'',()=>{},{memberships,request});
+  assert.equal(count,0);
+  await showPhone(async()=>'2',()=>{},{memberships,request});
+  assert.equal(count,1);
 });
