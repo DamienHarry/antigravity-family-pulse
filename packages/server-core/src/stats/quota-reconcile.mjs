@@ -759,6 +759,8 @@ export function reconcileFamilySubscriptionQuota(allRows = [], membersRaw = [], 
       syncMode,
       windowObservedAt: windowInfo(w => w.observedAt),
       windowSource: windowInfo(w => w.provider),
+      // Distinguish a projected reset from a fresh 100% reading.
+      windowExpired: windowInfo(w => Boolean(w.isExpired)),
       windowVerified: windowInfo(w => w.verified),
       windowStale: windowInfo(w => now - w.observedAt > QUOTA_STALE_MS),
       contributorCount: contributors.length,
