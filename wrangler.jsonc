@@ -1,11 +1,12 @@
 {
-  "name": "agy-family",
+  "name": "antigravity-family-pulse",
   "main": "packages/worker/src/index.mjs",
   "compatibility_date": "2025-05-01",
+  // Avoid logging request URLs with single-use login tickets by default.
   "observability": {
-    "enabled": true
+    "enabled": false
   },
-  // Periodic proactive offline-member check (every 6 hours, included in Cloudflare Workers free tier)
+  // Periodic proactive offline-member check (every 6 hours)
   "triggers": {
     "crons": ["0 */6 * * *"]
   },
@@ -14,13 +15,13 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "agy-family-db",
+      "database_name": "family-pulse-db",
       "database_id": "",
       "migrations_dir": "packages/worker/migrations"
     }
   ],
   "vars": {
-    "BOARD_TITLE": "Antigravity 家庭组",
+    "BOARD_TITLE": "星衡 · Antigravity 家庭组",
     "DEFAULT_DAILY_CAP_USD": "10",
     "DEFAULT_WEEKLY_CAP_USD": "50",
     "DEFAULT_CYCLE_CAP_USD": "150"
