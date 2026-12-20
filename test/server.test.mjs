@@ -5507,6 +5507,7 @@ test('board update notifier & one-click Deploy Hook upgrade: caches release chec
     db,
     adminKey: 'upg-secret-key',
     publicBaseUrl: 'https://upg.example.com',
+    envDefaults: { boardAccessMode: 'public' }, // Exercise the opt-in public release feed.
     runtime: 'cloudflare-workers',
     serverVersion: '0.7.0',
     fetchFn,
